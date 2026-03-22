@@ -11,7 +11,7 @@ import ManagedSettings
 import OSLog
 
 private let log = Logger(
-  subsystem: "com.cynexia.family-foqos.monitor",
+  subsystem: "com.boidianiruddh.family-foqos.monitor",
   category: "DeviceActivity"
 )
 
@@ -22,7 +22,7 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
 
   override init() {
     SharedData.configure(
-      suite: UserDefaults(suiteName: "group.com.cynexia.family-foqos")!
+      suite: UserDefaults(suiteName: "group.com.boidianiruddh.family-foqos")!
     )
     super.init()
   }

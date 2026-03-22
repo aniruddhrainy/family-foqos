@@ -28,13 +28,13 @@ final class UserDefaultsMigrationTests: XCTestCase {
     defaults.set(7, forKey: "launchCount")
     defaults.set("2.0", forKey: "lastVersionPromptedForReview")
     defaults.set(false, forKey: "showHabitTracker")
-    defaults.set("activity-123", forKey: "com.cynexia.family-foqos.currentActivityId")
+    defaults.set("activity-123", forKey: "com.boidianiruddh.family-foqos.currentActivityId")
     defaults.set(2, forKey: "emergencyUnblocksRemaining")
     defaults.set(14, forKey: "emergencyUnblocksResetPeriodInDays")
     defaults.set(1000.0, forKey: "lastEmergencyUnblocksResetDate")
     defaults.set(true, forKey: "emergencySettingsLocked")
     defaults.set(3, forKey: "emergencySettingsVersion")
-    defaults.set(["key": "val"], forKey: "com.cynexia.family-foqos.backgroundtasks")
+    defaults.set(["key": "val"], forKey: "com.boidianiruddh.family-foqos.backgroundtasks")
 
     // When
     UserDefaultsMigration.migrateIfNeeded(defaults: defaults)

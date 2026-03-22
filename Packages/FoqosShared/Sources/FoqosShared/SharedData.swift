@@ -35,7 +35,7 @@ public enum SharedData {
   }
 
   private static let containerURL: URL? = FileManager.default.containerURL(  // SAFETY: same app group as `suite`
-    forSecurityApplicationGroupIdentifier: "group.com.cynexia.family-foqos"
+    forSecurityApplicationGroupIdentifier: "group.com.boidianiruddh.family-foqos"
   )
 
   #if DEBUG
@@ -63,7 +63,7 @@ public enum SharedData {
   }
 
   private static let lockLog = Logger(
-    subsystem: "com.cynexia.family-foqos", category: "SharedData"
+    subsystem: "com.boidianiruddh.family-foqos", category: "SharedData"
   )
 
   /// Cross-process file lock for compound UserDefaults operations.

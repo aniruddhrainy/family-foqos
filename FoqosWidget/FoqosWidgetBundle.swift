@@ -13,7 +13,7 @@ import WidgetKit
 struct FoqosWidgetBundle: WidgetBundle {
   init() {
     SharedData.configure(
-      suite: UserDefaults(suiteName: "group.com.cynexia.family-foqos")!
+      suite: UserDefaults(suiteName: "group.com.boidianiruddh.family-foqos")!
     )
   }
 

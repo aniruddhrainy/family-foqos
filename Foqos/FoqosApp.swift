@@ -102,7 +102,7 @@ struct FoqosApp: App {
     UserDefaultsMigration.migrateAppGroupIfNeeded()
 
     SharedData.configure(
-      suite: UserDefaults(suiteName: "group.com.cynexia.family-foqos")!
+      suite: UserDefaults(suiteName: "group.com.boidianiruddh.family-foqos")!
     )
     Log.info("init() called", category: .app)
     TimersUtil.registerBackgroundTasks()

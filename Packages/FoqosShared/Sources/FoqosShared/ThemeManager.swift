@@ -29,7 +29,7 @@ public class ThemeManager: ObservableObject {
   private static let defaultColorName = "Grimace Purple"
 
   @AppStorage(
-    "family_foqos_theme_color_name", store: UserDefaults(suiteName: "group.com.cynexia.family-foqos"))
+    "family_foqos_theme_color_name", store: UserDefaults(suiteName: "group.com.boidianiruddh.family-foqos"))
   private var themeColorName: String = defaultColorName
 
   public var selectedColorName: String {

@@ -12,13 +12,13 @@ enum UserDefaultsMigration {
     ("launchCount", "family_foqos_launch_count"),
     ("lastVersionPromptedForReview", "family_foqos_last_version_prompted_for_review"),
     ("showHabitTracker", "family_foqos_show_habit_tracker"),
-    ("com.cynexia.family-foqos.currentActivityId", "family_foqos_current_activity_id"),
+    ("com.boidianiruddh.family-foqos.currentActivityId", "family_foqos_current_activity_id"),
     ("emergencyUnblocksRemaining", "family_foqos_emergency_unblocks_remaining"),
     ("emergencyUnblocksResetPeriodInDays", "family_foqos_emergency_unblocks_reset_period_in_days"),
     ("lastEmergencyUnblocksResetDate", "family_foqos_last_emergency_unblocks_reset_date"),
     ("emergencySettingsLocked", "family_foqos_emergency_settings_locked"),
     ("emergencySettingsVersion", "family_foqos_emergency_settings_version"),
-    ("com.cynexia.family-foqos.backgroundtasks", "family_foqos_background_tasks"),
+    ("com.boidianiruddh.family-foqos.backgroundtasks", "family_foqos_background_tasks"),
   ]
 
   private static let appGroupKeyMapping: [(old: String, new: String)] = [
@@ -44,7 +44,7 @@ enum UserDefaultsMigration {
   }
 
   static func migrateAppGroupIfNeeded(
-    defaults: UserDefaults? = UserDefaults(suiteName: "group.com.cynexia.family-foqos")
+    defaults: UserDefaults? = UserDefaults(suiteName: "group.com.boidianiruddh.family-foqos")
   ) {
     guard let defaults = defaults else {
       Log.warning(

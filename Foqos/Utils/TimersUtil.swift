@@ -26,7 +26,7 @@ enum NotificationResult: Sendable {
 final class TimersUtil: @unchecked Sendable {  // SAFETY: Mutable state (backgroundTasks) uses thread-safe UserDefaults
   /// Constants for background task identifiers
   static let backgroundProcessingTaskIdentifier =
-    "com.cynexia.family-foqos.backgroundprocessing"
+    "com.boidianiruddh.family-foqos.backgroundprocessing"
   static let backgroundTaskUserDefaultsKey = "family_foqos_background_tasks"
 
   /// Pre-activation reminder notification identifier prefix

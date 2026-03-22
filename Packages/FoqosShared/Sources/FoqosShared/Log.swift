@@ -88,7 +88,7 @@ public struct LogEntry: Codable, Identifiable {
 public final class Log: @unchecked Sendable {  // SAFETY: entries/file I/O protected by serial queue; minimumLevel/fileLoggingEnabled are immutable
   public static let shared = Log()
 
-  private let queue = DispatchQueue(label: "com.cynexia.family-foqos.log", qos: .utility)
+  private let queue = DispatchQueue(label: "com.boidianiruddh.family-foqos.log", qos: .utility)
   private var entries: [LogEntry] = []
   private let maxEntriesInMemory = 1000
   private let maxLogFileSize = 5 * 1024 * 1024  // 5MB per file
@@ -122,7 +122,7 @@ public final class Log: @unchecked Sendable {  // SAFETY: entries/file I/O prote
   }
 
   private init() {
-    self.osLog = OSLog(subsystem: "com.cynexia.family-foqos", category: "App")
+    self.osLog = OSLog(subsystem: "com.boidianiruddh.family-foqos", category: "App")
     loadRecentEntries()
   }
 

@@ -10,7 +10,7 @@
 	<true/>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.cynexia.family-foqos.backgroundprocessing</string>
+		<string>com.boidianiruddh.family-foqos.backgroundprocessing</string>
 	</array>
 	<key>CFBundleIconName</key>
 	<string>AppIcon</string>

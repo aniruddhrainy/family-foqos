@@ -42,7 +42,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
   {
     // Get user's selected theme color directly from UserDefaults
     // (Extension runs in separate process, can't use @MainActor ThemeManager.shared)
-    let appGroupDefaults = UserDefaults(suiteName: "group.com.cynexia.family-foqos")
+    let appGroupDefaults = UserDefaults(suiteName: "group.com.boidianiruddh.family-foqos")
     let colorName =
       appGroupDefaults?.string(forKey: "family_foqos_theme_color_name")
       ?? appGroupDefaults?.string(forKey: "familyFoqosThemeColorName")
