@@ -24,6 +24,7 @@ struct BlockedProfileView: View {
 
   @ObservedObject private var appModeManager = AppModeManager.shared
   @ObservedObject private var lockCodeManager = LockCodeManager.shared
+  @ObservedObject private var profileSyncManager = ProfileSyncManager.shared
 
   @SafeQuery(sort: \SavedLocation.name) private var savedLocations: [SavedLocation]
 
@@ -285,6 +286,39 @@ struct BlockedProfileView: View {
           Section("Name") {
             TextField("Profile Name", text: $name)
               .textContentType(.none)
+          }
+
+          // iCloud Sync indicator — informational only, sync is global
+          Section {
+            HStack(spacing: 12) {
+              Image(
+                systemName: profileSyncManager.isEnabled
+                  ? "checkmark.icloud.fill" : "icloud.slash.fill"
+              )
+              .foregroundStyle(
+                profileSyncManager.isEnabled ? themeManager.themeColor : Color.secondary
+              )
+              .font(.title3)
+
+              VStack(alignment: .leading, spacing: 2) {
+                Text(
+                  profileSyncManager.isEnabled
+                    ? "This profile will sync to all your devices"
+                    : "iCloud sync is off"
+                )
+                .font(.subheadline)
+                Text(
+                  profileSyncManager.isEnabled
+                    ? "All profiles sync when Device Sync is enabled in Settings."
+                    : "Enable Device Sync in Settings to sync profiles across your devices."
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
+              }
+            }
+            .padding(.vertical, 2)
+          } header: {
+            Text("iCloud Sync")
           }
 
           Section((enableAllowMode ? "Allowed" : "Blocked") + " Apps") {

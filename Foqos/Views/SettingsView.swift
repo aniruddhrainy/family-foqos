@@ -13,6 +13,7 @@ struct SettingsView: View {
 
   @ObservedObject private var appModeManager = AppModeManager.shared
   @ObservedObject private var profileSyncManager = ProfileSyncManager.shared
+  @ObservedObject private var cloudKitManager = CloudKitManager.shared
 
   @State private var showResetBlockingStateAlert = false
   @State private var showResetSyncAlert = false
@@ -41,6 +42,14 @@ struct SettingsView: View {
     case .error:
       return .red
     }
+  }
+
+  private var iCloudStatusColor: Color {
+    cloudKitManager.isSignedIn ? .green : .red
+  }
+
+  private var iCloudStatusText: String {
+    cloudKitManager.isSignedIn ? "Signed in to iCloud" : "Not signed in to iCloud"
   }
 
   var body: some View {
@@ -140,6 +149,38 @@ struct SettingsView: View {
           }
           .tint(themeManager.themeColor)
 
+          // iCloud account status row
+          HStack {
+            Image(systemName: cloudKitManager.isSignedIn ? "checkmark.icloud.fill" : "exclamationmark.icloud.fill")
+              .foregroundStyle(iCloudStatusColor)
+              .font(.title3)
+
+            VStack(alignment: .leading, spacing: 2) {
+              Text(iCloudStatusText)
+                .font(.subheadline)
+                .foregroundStyle(cloudKitManager.isSignedIn ? .primary : .red)
+              if !cloudKitManager.isSignedIn {
+                Text("Sign in to iCloud to use sync")
+                  .font(.caption)
+                  .foregroundStyle(.secondary)
+              }
+            }
+
+            if !cloudKitManager.isSignedIn {
+              Spacer()
+              Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                  UIApplication.shared.open(url)
+                }
+              }
+              .font(.caption)
+              .buttonStyle(.borderedProminent)
+              .controlSize(.small)
+              .tint(themeManager.themeColor)
+            }
+          }
+          .padding(.vertical, 2)
+
           if profileSyncManager.isEnabled {
             HStack {
               Text("Sync Status")
@@ -194,9 +235,13 @@ struct SettingsView: View {
           Text("Device Sync")
         } footer: {
           if profileSyncManager.isEnabled {
-            Text("Profiles marked as synced will be available on all your devices. App selections must be configured separately on each device.")
+            Text(
+              "All profiles sync to your devices signed in with the same iCloud account. App selections must be configured separately on each device."
+            )
           } else {
-            Text("Enable to sync profiles across your iPhone and iPad via iCloud.")
+            Text(
+              "Enable to sync all profiles across your iPhone and iPad. Requires signing in to iCloud."
+            )
           }
         }
 
