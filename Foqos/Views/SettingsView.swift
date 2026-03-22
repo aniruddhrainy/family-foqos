@@ -52,6 +52,132 @@ struct SettingsView: View {
     cloudKitManager.isSignedIn ? "Signed in to iCloud" : "Not signed in to iCloud"
   }
 
+  // MARK: - Device Sync Section
+
+  @ViewBuilder
+  private var deviceSyncSection: some View {
+    Section {
+      Toggle(isOn: $profileSyncManager.isEnabled) {
+        HStack {
+          Image(systemName: "arrow.triangle.2.circlepath.icloud.fill")
+            .foregroundStyle(themeManager.themeColor)
+            .font(.title3)
+
+          VStack(alignment: .leading, spacing: 2) {
+            Text("Enable Profile Sync")
+              .font(.headline)
+            Text("Sync profiles across your devices")
+              .font(.caption)
+              .foregroundColor(.secondary)
+          }
+        }
+      }
+      .tint(themeManager.themeColor)
+
+      // iCloud account status row
+      iCloudStatusRow
+
+      if profileSyncManager.isEnabled {
+        HStack {
+          Text("Sync Status")
+            .foregroundStyle(.primary)
+          Spacer()
+          HStack(spacing: 8) {
+            if profileSyncManager.isSyncing {
+              ProgressView()
+                .scaleEffect(0.8)
+            } else {
+              Circle()
+                .fill(syncStatusColor)
+                .frame(width: 8, height: 8)
+            }
+            Text(profileSyncManager.syncStatus.displayText)
+              .foregroundStyle(.secondary)
+              .font(.subheadline)
+          }
+        }
+
+        if let lastSync = profileSyncManager.lastSyncDate {
+          HStack {
+            Text("Last Synced")
+              .foregroundStyle(.primary)
+            Spacer()
+            Text(lastSync, style: .relative)
+              .foregroundStyle(.secondary)
+              .font(.subheadline)
+          }
+        }
+
+        Button {
+          Task {
+            await profileSyncManager.performFullSync()
+          }
+        } label: {
+          HStack {
+            Image(systemName: "arrow.clockwise")
+              .foregroundColor(themeManager.themeColor)
+            Text("Sync Now")
+              .foregroundColor(.primary)
+            Spacer()
+            if profileSyncManager.isSyncing {
+              ProgressView()
+                .scaleEffect(0.8)
+            }
+          }
+        }
+        .disabled(profileSyncManager.isSyncing)
+      }
+    } header: {
+      Text("Device Sync")
+    } footer: {
+      if profileSyncManager.isEnabled {
+        Text(
+          "All profiles sync to your devices signed in with the same iCloud account. App selections must be configured separately on each device."
+        )
+      } else {
+        Text(
+          "Enable to sync all profiles across your iPhone and iPad. Requires signing in to iCloud."
+        )
+      }
+    }
+  }
+
+  @ViewBuilder
+  private var iCloudStatusRow: some View {
+    HStack {
+      Image(
+        systemName: cloudKitManager.isSignedIn ? "checkmark.icloud.fill" : "exclamationmark.icloud.fill"
+      )
+      .foregroundStyle(iCloudStatusColor)
+      .font(.title3)
+
+      VStack(alignment: .leading, spacing: 2) {
+        Text(iCloudStatusText)
+          .font(.subheadline)
+          .foregroundStyle(cloudKitManager.isSignedIn ? Color.primary : Color.red)
+        if !cloudKitManager.isSignedIn {
+          Text("Sign in to iCloud to use sync")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
+      }
+
+      if !cloudKitManager.isSignedIn {
+        Spacer()
+        Button("Open Settings") {
+          if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
+          }
+        }
+        .font(.caption)
+        .buttonStyle(.borderedProminent)
+        .controlSize(.small)
+        .tint(themeManager.themeColor)
+      }
+    }
+    .padding(.vertical, 2)
+  }
+
   var body: some View {
     NavigationStack {
       Form {
@@ -131,119 +257,7 @@ struct SettingsView: View {
         }
 
         // Device Sync Section
-        Section {
-          Toggle(isOn: $profileSyncManager.isEnabled) {
-            HStack {
-              Image(systemName: "arrow.triangle.2.circlepath.icloud.fill")
-                .foregroundStyle(themeManager.themeColor)
-                .font(.title3)
-
-              VStack(alignment: .leading, spacing: 2) {
-                Text("Enable Profile Sync")
-                  .font(.headline)
-                Text("Sync profiles across your devices")
-                  .font(.caption)
-                  .foregroundColor(.secondary)
-              }
-            }
-          }
-          .tint(themeManager.themeColor)
-
-          // iCloud account status row
-          HStack {
-            Image(systemName: cloudKitManager.isSignedIn ? "checkmark.icloud.fill" : "exclamationmark.icloud.fill")
-              .foregroundStyle(iCloudStatusColor)
-              .font(.title3)
-
-            VStack(alignment: .leading, spacing: 2) {
-              Text(iCloudStatusText)
-                .font(.subheadline)
-                .foregroundStyle(cloudKitManager.isSignedIn ? .primary : .red)
-              if !cloudKitManager.isSignedIn {
-                Text("Sign in to iCloud to use sync")
-                  .font(.caption)
-                  .foregroundStyle(.secondary)
-              }
-            }
-
-            if !cloudKitManager.isSignedIn {
-              Spacer()
-              Button("Open Settings") {
-                if let url = URL(string: UIApplication.openSettingsURLString) {
-                  UIApplication.shared.open(url)
-                }
-              }
-              .font(.caption)
-              .buttonStyle(.borderedProminent)
-              .controlSize(.small)
-              .tint(themeManager.themeColor)
-            }
-          }
-          .padding(.vertical, 2)
-
-          if profileSyncManager.isEnabled {
-            HStack {
-              Text("Sync Status")
-                .foregroundStyle(.primary)
-              Spacer()
-              HStack(spacing: 8) {
-                if profileSyncManager.isSyncing {
-                  ProgressView()
-                    .scaleEffect(0.8)
-                } else {
-                  Circle()
-                    .fill(syncStatusColor)
-                    .frame(width: 8, height: 8)
-                }
-                Text(profileSyncManager.syncStatus.displayText)
-                  .foregroundStyle(.secondary)
-                  .font(.subheadline)
-              }
-            }
-
-            if let lastSync = profileSyncManager.lastSyncDate {
-              HStack {
-                Text("Last Synced")
-                  .foregroundStyle(.primary)
-                Spacer()
-                Text(lastSync, style: .relative)
-                  .foregroundStyle(.secondary)
-                  .font(.subheadline)
-              }
-            }
-
-            Button {
-              Task {
-                await profileSyncManager.performFullSync()
-              }
-            } label: {
-              HStack {
-                Image(systemName: "arrow.clockwise")
-                  .foregroundColor(themeManager.themeColor)
-                Text("Sync Now")
-                  .foregroundColor(.primary)
-                Spacer()
-                if profileSyncManager.isSyncing {
-                  ProgressView()
-                    .scaleEffect(0.8)
-                }
-              }
-            }
-            .disabled(profileSyncManager.isSyncing)
-          }
-        } header: {
-          Text("Device Sync")
-        } footer: {
-          if profileSyncManager.isEnabled {
-            Text(
-              "All profiles sync to your devices signed in with the same iCloud account. App selections must be configured separately on each device."
-            )
-          } else {
-            Text(
-              "Enable to sync all profiles across your iPhone and iPad. Requires signing in to iCloud."
-            )
-          }
-        }
+        deviceSyncSection
 
         // Family Controls Section
         Section {
