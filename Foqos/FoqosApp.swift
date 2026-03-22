@@ -135,12 +135,20 @@ struct FoqosApp: App {
               await CloudKitManager.shared.verifySelfFamilyMemberRecord()
               // Verify child authorization when app becomes active
               verifyChildAuthorizationIfNeeded()
+              // Trigger immediate sync and resume periodic timer when returning to foreground
+              if profileSyncManager.isEnabled {
+                await profileSyncManager.performFullSync()
+                profileSyncManager.startSyncTimer()
+              }
             }
             // Only reschedule on warm returns — .onAppear handles cold launch
             if hasPerformedInitialSetup {
               PreActivationReminderScheduler.rescheduleAllReminders(context: container.mainContext)
               PreActivationReminderScheduler.catchUpMissedScheduleStarts(context: container.mainContext)
             }
+          } else if newPhase == .background {
+            // Pause periodic timer in background — CloudKit silent push notifications handle background sync
+            profileSyncManager.stopSyncTimer()
           }
         }
         .onOpenURL { url in
@@ -232,6 +240,7 @@ struct FoqosApp: App {
             Task {
               await profileSyncManager.setupSync()
             }
+            profileSyncManager.startSyncTimer()
           }
           // Reschedule pre-activation reminders for today
           PreActivationReminderScheduler.rescheduleAllReminders(context: container.mainContext)

@@ -42,6 +42,7 @@ class ProfileSyncManager: ObservableObject {
   private var syncZoneVerified = false
   private var subscriptionsCreated = false
   private var cancellables = Set<AnyCancellable>()
+  private var syncTimer: Timer?
 
   // Device identifier for this device
   var deviceId: String {
@@ -77,6 +78,9 @@ class ProfileSyncManager: ObservableObject {
           Task {
             await self?.setupSync()
           }
+          self?.startSyncTimer()
+        } else {
+          self?.stopSyncTimer()
         }
       }
       .store(in: &cancellables)
@@ -878,8 +882,35 @@ class ProfileSyncManager: ObservableObject {
 
   // MARK: - Remote Change Handling
 
-  /// Minimum interval between background syncs to prevent memory accumulation
-  private static let backgroundSyncThrottleInterval: TimeInterval = 300  // 5 minutes
+  /// Minimum interval between CloudKit notification-triggered syncs
+  private static let backgroundSyncThrottleInterval: TimeInterval = 5  // 5 seconds
+
+  /// Interval for periodic foreground polling sync (fallback for missed push notifications)
+  private static let periodicSyncInterval: TimeInterval = 10  // 10 seconds
+
+  /// Start a repeating timer to auto-sync in the foreground
+  func startSyncTimer() {
+    guard isEnabled, syncTimer == nil else { return }
+    syncTimer = Timer.scheduledTimer(
+      withTimeInterval: Self.periodicSyncInterval,
+      repeats: true
+    ) { [weak self] _ in
+      guard let self else { return }
+      Task { @MainActor in
+        guard self.isEnabled, !self.isSyncing else { return }
+        Log.debug("Periodic sync timer fired", category: .sync)
+        await self.performFullSync()
+      }
+    }
+    Log.info("Started periodic sync timer (\(Int(Self.periodicSyncInterval))s interval)", category: .sync)
+  }
+
+  /// Stop the repeating sync timer
+  func stopSyncTimer() {
+    syncTimer?.invalidate()
+    syncTimer = nil
+    Log.info("Stopped periodic sync timer", category: .sync)
+  }
 
   /// Handle remote change notification from CloudKit
   func handleRemoteNotification() async {
