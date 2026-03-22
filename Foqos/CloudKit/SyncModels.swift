@@ -5,7 +5,7 @@ import Foundation
 
 /// Shared CloudKit configuration used across all sync services
 enum CloudKitConstants {
-  static let containerIdentifier = "iCloud.com.boidianiruddh.family-foqos"
+  static let containerIdentifier = "iCloud.WDAD65SU4H.family-foqos"
   static let syncZoneName = "DeviceSync"
 }
 
