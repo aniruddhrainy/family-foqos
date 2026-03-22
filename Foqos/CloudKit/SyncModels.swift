@@ -152,7 +152,9 @@ struct SyncedProfile: Codable, Equatable {
     record[FieldKey.preActivationReminderTimesData.rawValue] = preActivationReminderTimesData
     record[FieldKey.physicalUnblockNFCTagId.rawValue] = physicalUnblockNFCTagId
     record[FieldKey.physicalUnblockQRCodeId.rawValue] = physicalUnblockQRCodeId
-    record[FieldKey.domains.rawValue] = domains
+    // Only set domains when non-empty — CloudKit rejects empty arrays when
+    // defining a new field on a record type for the first time.
+    record[FieldKey.domains.rawValue] = (domains?.isEmpty == false) ? domains : nil
     record[FieldKey.scheduleData.rawValue] = scheduleData
     record[FieldKey.geofenceRuleData.rawValue] = geofenceRuleData
     record[FieldKey.startTriggersData.rawValue] = startTriggersData
